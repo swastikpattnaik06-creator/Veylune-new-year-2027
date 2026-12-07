@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Veylune | A Gift Made Just for You</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="background-glow"></div>
+    <div class="background-lines"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="./" class="logo">VEY<span>LUNE</span></a>
+
+        <div class="nav-right">
+            <span class="edition">A GIFT EXPERIENCE</span>
+            <span class="year">2027</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN SCREEN -->
+
+    <main class="container">
+
+        <section class="hero">
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    A LITTLE MAGIC, MADE PERSONAL
+                </p>
+
+                <h1>
+                    Make someone feel
+                    <span>special.</span>
+                </h1>
+
+                <p class="description">
+                    Some feelings deserve more than ordinary words.
+                    Create a beautiful digital surprise for someone
+                    who makes your world special.
+                </p>
+
+                <div class="hero-details">
+
+                    <div class="detail">
+                        <span class="detail-number">01</span>
+                        PERSONALIZED
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-number">02</span>
+                        BEAUTIFULLY DESIGNED
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-number">03</span>
+                        MADE WITH LOVE
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GIFT CREATION CARD -->
+
+            <div class="gift-card">
+
+                <div class="card-top">
+
+                    <span class="card-label">
+                        CREATE A MEMORY
+                    </span>
+
+                    <span class="card-star">✦</span>
+
+                </div>
+
+                <h2>A gift, just for them.</h2>
+
+                <p class="card-description">
+                    Fill in the details and create a surprise
+                    they can open from anywhere.
+                </p>
+
+
+                <!-- GIFT FORM -->
+
+                <form id="giftForm">
+
+                    <!-- SENDER NAME -->
+
+                    <div class="input-group">
+
+                        <label for="senderName">
+                            YOUR NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="senderName"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- RECEIVER NAME -->
+
+                    <div class="input-group">
+
+                        <label for="receiverName">
+                            THEIR NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="receiverName"
+                            placeholder="Who is this surprise for?"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- MESSAGE OPTIONS -->
+
+                    <div class="input-group">
+
+                        <label>
+                            CHOOSE YOUR MESSAGE
+                        </label>
+
+                        <div class="message-options">
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="messageType"
+                                    value="prewritten"
+                                    checked
+                                >
+
+                                <span>
+                                    Pre-written message
+                                </span>
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="messageType"
+                                    value="custom"
+                                >
+
+                                <span>
+                                    Write my own
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUSTOM MESSAGE -->
+
+                    <div
+                        class="input-group hidden"
+                        id="customMessageBox"
+                    >
+
+                        <label for="customMessage">
+                            YOUR PERSONAL MESSAGE
+                        </label>
+
+                        <textarea
+                            id="customMessage"
+                            rows="5"
+                            placeholder="Write something from your heart..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- MUSIC OPTION -->
+
+                    <div class="music-option">
+
+                        <div class="music-icon">
+                            ♫
+                        </div>
+
+                        <div class="music-text">
+
+                            <h4>Background Music</h4>
+
+                            <p>Add a special song to your surprise</p>
+
+                        </div>
+
+                        <label class="toggle">
+
+                            <input
+                                type="checkbox"
+                                id="musicToggle"
+                            >
+
+                            <span class="toggle-slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <p
+                        id="formError"
+                        class="form-error"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="create-btn"
+                    >
+
+                        Create Your Surprise
+
+                        <span class="arrow">↗</span>
+
+                    </button>
+
+
+                    <p class="form-footer">
+                        MADE WITH LOVE. CREATED FOR SOMEONE SPECIAL.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <span>VEY LUNE © 2027</span>
+
+            <span>EVERY MOMENT DESERVES MAGIC</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- SURPRISE SCREEN -->
+
+    <section
+        id="surpriseScreen"
+        class="surprise-screen hidden"
+    >
+
+        <div class="surprise-content">
+
+            <p class="reveal-label">
+                A MOMENT MADE JUST FOR YOU
+            </p>
+
+
+            <h1>
+                For
+                <span id="displayReceiver"></span>
+            </h1>
+
+
+            <div class="surprise-message">
+
+                <p id="displayMessage"></p>
+
+            </div>
+
+
+            <p class="sender-text">
+                With love,
+
+                <span id="displaySender"></span>
+            </p>
+
+
+            <!-- RECEIVER MUSIC BUTTON -->
+
+            <button
+                id="playMusicButton"
+                class="music-play-btn hidden"
+                type="button"
+            >
+                ♫ Play your surprise song
+            </button>
+
+
+            <!-- COUNTDOWN -->
+
+            <div class="countdown">
+
+                <h3>A MOMENT TO REMEMBER</h3>
+
+                <div id="countdownTimer"></div>
+
+            </div>
+
+
+            <!-- SHAREABLE LINK -->
+
+            <div
+                id="sharePanel"
+                class="share-panel hidden"
+            >
+
+                <p class="share-title">
+                    YOUR SURPRISE LINK IS READY
+                </p>
+
+
+                <p class="share-description">
+                    Copy this link and send it to someone special.
+                </p>
+
+
+                <input
+                    type="text"
+                    id="giftLink"
+                    readonly
+                    aria-label="Your personalized gift link"
+                >
+
+
+                <button
+                    id="copyGiftLink"
+                    class="share-copy-btn"
+                    type="button"
+                >
+                    Copy surprise link ↗
+                </button>
+
+
+                <p
+                    id="copyStatus"
+                    class="copy-status"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <!-- CREATE ANOTHER GIFT -->
+
+            <a
+                id="createAnotherGift"
+                class="create-another hidden"
+                href="./"
+            >
+                Create another surprise ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="backgroundMusic" loop>
+
+        <source
+            src="assets/music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
