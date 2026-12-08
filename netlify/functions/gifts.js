@@ -4,8 +4,12 @@ const crypto = require("crypto");
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
 
-const BUCKET_NAME = "veylune-music";
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+// =====================================
+// VEYLUNE MUSIC STORAGE SETTINGS
+// =====================================
+
+const BUCKET_NAME = "veylune-music-2027";
+const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 
 const headers = {
     "Content-Type": "application/json",
@@ -13,6 +17,10 @@ const headers = {
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
 };
+
+// =====================================
+// RESPONSE HELPER
+// =====================================
 
 function response(statusCode, data) {
     return {
@@ -22,7 +30,10 @@ function response(statusCode, data) {
     };
 }
 
-// Safely read Supabase responses
+// =====================================
+// READ SUPABASE RESPONSE
+// =====================================
+
 async function readResponse(res) {
     const text = await res.text();
 
@@ -39,7 +50,10 @@ async function readResponse(res) {
     }
 }
 
-// Send requests to Supabase
+// =====================================
+// SUPABASE REQUEST
+// =====================================
+
 async function supabaseRequest(url, options = {}) {
     return fetch(url, {
         ...options,
@@ -50,6 +64,10 @@ async function supabaseRequest(url, options = {}) {
         }
     });
 }
+
+// =====================================
+// MAIN NETLIFY FUNCTION
+// =====================================
 
 exports.handler = async (event) => {
 
@@ -108,7 +126,7 @@ exports.handler = async (event) => {
 
             if (fileSize > MAX_FILE_SIZE) {
                 return response(400, {
-                    error: "Audio file must be 10 MB or smaller."
+                    error: "Audio file must be 25 MB or smaller."
                 });
             }
 
@@ -151,9 +169,11 @@ exports.handler = async (event) => {
                 });
             }
 
-            // Supabase returns a relative URL containing the upload token.
-            const uploadUrl =
-                `${SUPABASE_URL}/storage/v1${uploadData.url}`;
+            // Preserve the signed upload token in the URL.
+            const uploadUrl = new URL(
+                uploadData.url,
+                `${SUPABASE_URL}/storage/v1`
+            ).toString();
 
             const publicUrl =
                 `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${encodedPath}`;
@@ -207,7 +227,9 @@ exports.handler = async (event) => {
                 try {
                     const parsedUrl = new URL(musicUrl);
 
-                    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+                    if (
+                        !["http:", "https:"].includes(parsedUrl.protocol)
+                    ) {
                         throw new Error("Invalid URL protocol.");
                     }
                 } catch {
@@ -299,6 +321,10 @@ exports.handler = async (event) => {
                 gift: gifts[0]
             });
         }
+
+        // =====================================
+        // UNKNOWN ACTION
+        // =====================================
 
         return response(400, {
             error: "Unknown action."
