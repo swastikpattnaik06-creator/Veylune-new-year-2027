@@ -71,6 +71,7 @@ async function supabaseRequest(url, options = {}) {
 
 exports.handler = async (event) => {
 
+    // Handle CORS preflight
     if (event.httpMethod === "OPTIONS") {
         return {
             statusCode: 200,
@@ -169,11 +170,9 @@ exports.handler = async (event) => {
                 });
             }
 
-            // Preserve the signed upload token in the URL.
-            const uploadUrl = new URL(
-                uploadData.url,
-                `${SUPABASE_URL}/storage/v1`
-            ).toString();
+            // Preserve the signed upload token
+            const uploadUrl =
+                `${SUPABASE_URL}/storage/v1${uploadData.url}`;
 
             const publicUrl =
                 `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${encodedPath}`;
