@@ -8,7 +8,7 @@ const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
 // VEYLUNE MUSIC STORAGE SETTINGS
 // =====================================
 
-const BUCKET_NAME = "veylune-music-2027";
+const BUCKET_NAME = "veylune-music1";
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 
 const headers = {
