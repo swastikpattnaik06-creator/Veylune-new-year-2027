@@ -857,34 +857,55 @@ document.getElementById("copyGiftLink").addEventListener(
 );
 
 
+
 // ==========================================
-// RECEIVER MUSIC BUTTON
+// RECEIVER MUSIC BUTTON — FIXED
 // ==========================================
 
-document.getElementById("playMusicButton").addEventListener(
-    "click",
-    async () => {
+const playButton = document.getElementById("playMusicButton");
 
-        const playButton = document.getElementById("playMusicButton");
+playButton.addEventListener("click", async () => {
 
+    try {
 
-        try {
+        if (!backgroundMusic.src) {
+            throw new Error("No music URL was loaded for this gift.");
+        }
+
+        if (backgroundMusic.paused) {
 
             await backgroundMusic.play();
 
-            playButton.textContent =
-                "♫ Music is playing — Pause";
+            playButton.textContent = "♫ Music is playing — Pause";
 
+        } else {
 
-        } catch (error) {
+            backgroundMusic.pause();
 
-            playButton.textContent =
-                "♫ Tap to play your song";
+            playButton.textContent = "♫ Tap to play your song";
 
         }
 
+    } catch (error) {
+
+        console.error("Veylune music playback error:", error);
+
+        alert(
+            "Music could not play.\n\n" +
+            "Error: " + error.name + "\n" +
+            "Details: " + error.message
+        );
+
+        playButton.textContent = "♫ Tap to play your song";
+
     }
-);
+
+});
+
+backgroundMusic.addEventListener("ended", () => {
+    playButton.textContent = "♫ Tap to play your song";
+});
+
 
 
 // ==========================================
