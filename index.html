@@ -212,32 +212,109 @@
                     </div>
 
 
-                    <!-- MUSIC OPTION -->
+                    <!-- MUSIC OPTIONS -->
 
-                    <div class="music-option">
+                    <div class="input-group music-upload-section">
 
-                        <div class="music-icon">
-                            ♫
+                        <label>ADD YOUR OWN MUSIC</label>
+
+                        <p class="card-description">
+                            Make your surprise more special with a song.
+                        </p>
+
+                        <div class="message-options">
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="musicType"
+                                    value="none"
+                                    checked
+                                >
+
+                                <span>No music</span>
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="musicType"
+                                    value="upload"
+                                >
+
+                                <span>Upload music</span>
+
+                            </label>
+
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="musicType"
+                                    value="url"
+                                >
+
+                                <span>Paste audio URL</span>
+
+                            </label>
+
                         </div>
 
-                        <div class="music-text">
 
-                            <h4>Background Music</h4>
+                        <!-- UPLOAD MUSIC -->
 
-                            <p>Add a special song to your surprise</p>
+                        <div
+                            id="musicUploadBox"
+                            class="hidden"
+                        >
 
-                        </div>
-
-                        <label class="toggle">
+                            <label for="musicFile">
+                                CHOOSE YOUR AUDIO FILE (MAX 10 MB)
+                            </label>
 
                             <input
-                                type="checkbox"
-                                id="musicToggle"
+                                type="file"
+                                id="musicFile"
+                                accept="audio/*"
                             >
 
-                            <span class="toggle-slider"></span>
+                        </div>
 
-                        </label>
+
+                        <!-- AUDIO URL -->
+
+                        <div
+                            id="musicUrlBox"
+                            class="hidden"
+                        >
+
+                            <label for="musicUrl">
+                                DIRECT AUDIO URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="musicUrl"
+                                placeholder="https://example.com/song.mp3"
+                            >
+
+                        </div>
+
+
+                        <!-- MUSIC PREVIEW -->
+
+                        <button
+                            type="button"
+                            id="previewMusicButton"
+                            class="music-play-btn hidden"
+                        >
+                            ♫ Preview your music
+                        </button>
 
                     </div>
 
@@ -403,16 +480,9 @@
     </section>
 
 
-    <!-- BACKGROUND MUSIC -->
+    <!-- AUDIO PLAYER -->
 
-    <audio id="backgroundMusic" loop>
-
-        <source
-            src="assets/music.mp3"
-            type="audio/mpeg"
-        >
-
-    </audio>
+    <audio id="backgroundMusic" loop></audio>
 
 
     <!-- JAVASCRIPT -->

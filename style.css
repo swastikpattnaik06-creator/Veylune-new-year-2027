@@ -853,3 +853,154 @@ body {
         font-size: 10px;
     }
 }
+
+/* =========================================
+   VEYLUNE — CUSTOM MUSIC OPTIONS
+========================================= */
+
+.music-upload-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+    margin-top: 8px;
+}
+
+.music-upload-section > label {
+    color: #d17a8e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.music-upload-section .card-description {
+    margin-bottom: 18px;
+    font-size: 11px;
+}
+
+/* Three music choices */
+
+.music-upload-section .message-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.music-upload-section .option {
+    min-height: 48px;
+    justify-content: center;
+    padding: 10px 7px;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* Upload and URL containers */
+
+#musicUploadBox,
+#musicUrlBox {
+    margin-top: 20px;
+    animation: fadeUp 0.4s ease both;
+}
+
+#musicUploadBox > label,
+#musicUrlBox > label {
+    display: block;
+    color: #bd8490;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 11px;
+}
+
+/* Audio file input */
+
+#musicFile {
+    width: 100%;
+    padding: 12px;
+    background: rgba(8, 5, 7, 0.85);
+    border: 1px solid rgba(190, 65, 85, 0.3);
+    color: #cbb9be;
+    font-family: inherit;
+    font-size: 11px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+#musicFile::file-selector-button {
+    background: #751329;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    margin-right: 12px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#musicFile::file-selector-button:hover {
+    background: #b52a49;
+}
+
+/* Direct audio URL */
+
+#musicUrl {
+    width: 100%;
+    background: rgba(8, 5, 7, 0.85);
+    border: 1px solid rgba(190, 65, 85, 0.3);
+    padding: 14px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 3px;
+    transition: all 0.35s ease;
+}
+
+#musicUrl::placeholder {
+    color: #75676b;
+}
+
+#musicUrl:focus {
+    border-color: #d04462;
+    box-shadow: 0 0 20px rgba(192, 43, 70, 0.15);
+}
+
+/* Music preview button */
+
+#previewMusicButton {
+    width: 100%;
+    margin-top: 18px;
+    background: rgba(130, 20, 45, 0.15);
+    border: 1px solid rgba(190, 65, 85, 0.4);
+    color: #e7a1b3;
+    padding: 13px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#previewMusicButton:hover {
+    background: rgba(160, 25, 55, 0.3);
+    border-color: #d04462;
+    color: white;
+    box-shadow: 0 0 20px rgba(190, 30, 65, 0.15);
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 550px) {
+
+    .music-upload-section .message-options {
+        grid-template-columns: 1fr;
+    }
+
+    .music-upload-section .option {
+        justify-content: flex-start;
+        padding: 13px;
+    }
+
+    #musicFile {
+        font-size: 10px;
+    }
+
+}
